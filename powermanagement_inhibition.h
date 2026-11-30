@@ -9,7 +9,7 @@ SPDX-License-Identifier: GPL-2.0-or-later
 
 class QDBusServiceWatcher;
 
-using InhibitionInfo = QPair<QString, QString>;
+using InhibitionInfo = std::pair<QString, QString>;
 
 class PowerManagementInhibition : public QObject
 {
