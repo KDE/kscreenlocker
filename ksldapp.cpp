@@ -85,6 +85,9 @@ KSldApp::KSldApp(QObject *parent)
 
 KSldApp::~KSldApp()
 {
+    if (m_waylandFd != -1) {
+        close(m_waylandFd);
+    }
 }
 
 void KSldApp::cleanUp()
@@ -376,6 +379,14 @@ bool KSldApp::isInhibited() const
 void KSldApp::setWaylandFd(int fd)
 {
     qCDebug(KSCREENLOCKER) << "Setting Wayland fd:" << fd;
+    if (m_waylandFd == fd) {
+        return;
+    }
+
+    if (m_waylandFd != -1) {
+        close(m_waylandFd);
+    }
+
     m_waylandFd = fd;
 }
 

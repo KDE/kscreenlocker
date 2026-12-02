@@ -118,6 +118,8 @@ public:
     /**
      * @brief Sets the Wayland file descriptor.
      *
+     * KSldApp takes ownership of @p fd and closes the previous one.
+     *
      * @param fd The Wayland file descriptor to set.
      */
     void setWaylandFd(int fd);
