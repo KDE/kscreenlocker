@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: kscreenlocker_greet\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-09-15 02:47+0000\n"
-"PO-Revision-Date: 2026-09-13 21:33+0200\n"
+"PO-Revision-Date: 2026-11-29 17:50+0100\n"
 "Last-Translator: Philipp Kiemle <l10n.daphipz@fastmail.de>\n"
 "Language-Team: German <kde-i18n-de@kde.org>\n"
 "Language: de\n"
@@ -15,7 +15,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Lokalize 26.08.0\n"
+"X-Generator: Lokalize 26.08.3\n"
 
 #: fallbacktheme/Greeter.qml:59
 msgid "Warning: Caps Lock on"
@@ -51,7 +51,7 @@ msgstr "&Entsperren"
 
 #: fallbacktheme/Greeter.qml:135
 msgid "Unlocking failed"
-msgstr "Aufheben der Sperre fehlgeschlagen"
+msgstr "Entsperren fehlgeschlagen"
 
 #: main.cpp:102
 #, kde-format
