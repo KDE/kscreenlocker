@@ -399,17 +399,15 @@ void KSldApp::startLockProcess(EstablishLock establishLock)
     QProcessEnvironment env = m_greeterEnv;
 
     const int waylandFd = m_waylandFd;
-    if (waylandFd >= 0) {
-        env.insert(QStringLiteral("WAYLAND_SOCKET"), QString::number(waylandFd));
-    }
+    Q_ASSERT(waylandFd != -1);
+    env.insert(QStringLiteral("WAYLAND_SOCKET"), QString::number(waylandFd));
+
     // Let only the greeter inherit the fd. Don't fail the start on error: FailedToStart
     // unlocks the session, while a greeter that cannot connect is restarted.
     m_lockProcess->setChildProcessModifier([waylandFd]() {
-        if (waylandFd >= 0) {
-            const int flags = fcntl(waylandFd, F_GETFD);
-            if (flags >= 0) {
-                fcntl(waylandFd, F_SETFD, flags & ~FD_CLOEXEC);
-            }
+        const int flags = fcntl(waylandFd, F_GETFD);
+        if (flags >= 0) {
+            fcntl(waylandFd, F_SETFD, flags & ~FD_CLOEXEC);
         }
     });
 
