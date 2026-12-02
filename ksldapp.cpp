@@ -33,6 +33,7 @@ SPDX-License-Identifier: GPL-2.0-or-later
 #include <QProcess>
 #include <QTimer>
 // other
+#include <fcntl.h>
 #include <signal.h>
 #include <unistd.h>
 
@@ -386,12 +387,20 @@ void KSldApp::startLockProcess(EstablishLock establishLock)
 
     QProcessEnvironment env = m_greeterEnv;
 
-    if (m_waylandFd >= 0) {
-        int socket = dup(m_waylandFd);
-        if (socket >= 0) {
-            env.insert(QStringLiteral("WAYLAND_SOCKET"), QString::number(socket));
-        }
+    const int waylandFd = m_waylandFd;
+    if (waylandFd >= 0) {
+        env.insert(QStringLiteral("WAYLAND_SOCKET"), QString::number(waylandFd));
     }
+    // Let only the greeter inherit the fd. Don't fail the start on error: FailedToStart
+    // unlocks the session, while a greeter that cannot connect is restarted.
+    m_lockProcess->setChildProcessModifier([waylandFd]() {
+        if (waylandFd >= 0) {
+            const int flags = fcntl(waylandFd, F_GETFD);
+            if (flags >= 0) {
+                fcntl(waylandFd, F_SETFD, flags & ~FD_CLOEXEC);
+            }
+        }
+    });
 
     QStringList args;
     if (establishLock == EstablishLock::Immediate) {
