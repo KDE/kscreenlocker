@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-10-01 20:15+0000\n"
+"POT-Creation-Date: 2026-12-03 03:08+0000\n"
 "PO-Revision-Date: 2025-01-22 07:44+0100\n"
 "Last-Translator: Matjaž Jeran <matjaz.jeran@amis.net>\n"
 "Language-Team: Slovenian <lugos-slo@lugos.si>\n"
@@ -81,24 +81,24 @@ msgstr ""
 "zaslon s pritiskom Ctrl+Alt+F%3\n"
 "\n"
 
-#: ksldapp.cpp:117
+#: ksldapp.cpp:121
 #, kde-format
 msgctxt ""
 "Name of a category in System Settings' Shortcuts KCM; match it exactly"
 msgid "Session Management"
 msgstr "Upravljanje seje"
 
-#: ksldapp.cpp:119
+#: ksldapp.cpp:123
 #, kde-format
 msgid "Lock Session"
 msgstr "Zakleni sejo"
 
-#: ksldapp.cpp:335
+#: ksldapp.cpp:339
 #, kde-format
 msgid "Screen locked"
 msgstr "Zaklenjen zaslon"
 
-#: ksldapp.cpp:363
+#: ksldapp.cpp:367
 #, kde-format
 msgid "Screen unlocked"
 msgstr "Odklenjen zaslon"

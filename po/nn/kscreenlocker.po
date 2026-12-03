@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-10-01 20:15+0000\n"
+"POT-Creation-Date: 2026-12-03 03:08+0000\n"
 "PO-Revision-Date: 2025-06-01 14:49+0200\n"
 "Last-Translator: Karl Ove Hufthammer <karl@huftis.org>\n"
 "Language-Team: Norwegian Nynorsk <l10n-no@nuug.no>\n"
@@ -81,24 +81,24 @@ msgstr ""
 "tilbake til dette skjermbiletet med «Ctrl + Alt + F%2».\n"
 "\n"
 
-#: ksldapp.cpp:117
+#: ksldapp.cpp:121
 #, kde-format
 msgctxt ""
 "Name of a category in System Settings' Shortcuts KCM; match it exactly"
 msgid "Session Management"
 msgstr "Økthandsaming"
 
-#: ksldapp.cpp:119
+#: ksldapp.cpp:123
 #, kde-format
 msgid "Lock Session"
 msgstr "Lås økta"
 
-#: ksldapp.cpp:335
+#: ksldapp.cpp:339
 #, kde-format
 msgid "Screen locked"
 msgstr "Skjermen låst"
 
-#: ksldapp.cpp:363
+#: ksldapp.cpp:367
 #, kde-format
 msgid "Screen unlocked"
 msgstr "Skjermen låst opp"

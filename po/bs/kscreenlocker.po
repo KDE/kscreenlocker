@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kde 49i410\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-10-01 20:15+0000\n"
+"POT-Creation-Date: 2026-12-03 03:08+0000\n"
 "PO-Revision-Date: 2015-01-07 00:34+0000\n"
 "Last-Translator: Samir Ribić <Unknown>\n"
 "Language-Team: Bosnian\n"
@@ -57,24 +57,24 @@ msgid ""
 "\n"
 msgstr ""
 
-#: ksldapp.cpp:117
+#: ksldapp.cpp:121
 #, kde-format
 msgctxt ""
 "Name of a category in System Settings' Shortcuts KCM; match it exactly"
 msgid "Session Management"
 msgstr ""
 
-#: ksldapp.cpp:119
+#: ksldapp.cpp:123
 #, kde-format
 msgid "Lock Session"
 msgstr "Zaključaj sesiju"
 
-#: ksldapp.cpp:335
+#: ksldapp.cpp:339
 #, kde-format
 msgid "Screen locked"
 msgstr ""
 
-#: ksldapp.cpp:363
+#: ksldapp.cpp:367
 #, kde-format
 msgid "Screen unlocked"
 msgstr ""
