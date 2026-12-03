@@ -23,46 +23,102 @@ Kirigami.ScrollablePage {
 
     padding: 6  // Layout_ChildMarginWidth from Breeze
 
+    actions: [
+        Kirigami.Action {
+            displayComponent: RowLayout {
+                spacing: 0
+                QQC2.Label {
+                    id: typelabel
+                    Kirigami.MnemonicData.enabled: true
+                    Kirigami.MnemonicData.label: i18nc("@label:listbox Wallpaper plugin type, keep short", "Wallpaper type:")
+                    Kirigami.MnemonicData.controlType: Kirigami.MnemonicData.ActionElement
+                    text: Kirigami.MnemonicData.richTextLabel
+                }
+
+                QQC2.ComboBox {
+                    id: wallpaperComboBox
+                    model: kcm.availableWallpaperPlugins()
+                    textRole: "name"
+                    valueRole: "id"
+                    currentIndex: model.findIndex(wallpaper => wallpaper["id"] === kcm.settings.wallpaperPluginId)
+                    displayText: currentText
+                    flat: !wallpaperTypeHighlighter.nonDefaultHighlightVisible
+                    // HACK: desktop-style does not give us implicitIndicatorWidth, so guess a gridUnit
+                    // drop once we no longer care about desktop-style compatibility
+                    implicitWidth: comboBoxTextMetrics.advanceWidth + Math.round (Math.max(implicitIndicatorWidth, Kirigami.Units.gridUnit * 1.5)) + spacing + leftPadding + rightPadding
+
+                    onActivated: index => {
+                        kcm.settings.wallpaperPluginId = model[index]["id"]
+                    }
+
+                    Shortcut {
+                        sequence: typelabel.Kirigami.MnemonicData.sequence
+                        onActivated: wallpaperComboBox.forceActiveFocus(Qt.ShortcutFocusReason)
+                    }
+
+                    TextMetrics {
+                        id: comboBoxTextMetrics
+                        text: wallpaperComboBox.displayText
+                    }
+
+                    KCM.SettingStateBinding {
+                        id: wallpaperTypeHighlighter
+                        configObject: kcm.settings
+                        settingName: "wallpaperPluginId"
+                    }
+                }
+
+                TapHandler {
+                    onPressedChanged: if (pressed) {
+                        if (wallpaperComboBox.popup.opened) {
+                            wallpaperComboBox.popup.close()
+                        } else {
+                            wallpaperComboBox.popup.open()
+                        }
+                    }
+                }
+            }
+        }
+    ]
+
+    Kirigami.FormAlignmentGroup { id: lockFormAlignmentGroup  }
+
     ColumnLayout {
         height: Math.max(implicitHeight, appearanceRoot.availableHeight)
         width: appearanceRoot.availableWidth
         spacing: Kirigami.Units.smallSpacing
 
         ShellConfig {
+            id: shellConfig
             sourceFile: kcm.shellConfigFile
             configDialog: appearanceRoot.configDialog
             onConfigurationChanged: kcm.updateState()
-        }
-
-        Kirigami.FormLayout {
-            id: parentLayout // Don't change needed for correct alignment with shell and wallpaper config
-
-            QQC2.ComboBox {
-                Kirigami.FormData.label: i18n("Wallpaper type:")
-                model: kcm.availableWallpaperPlugins()
-                textRole: "name"
-                valueRole: "id"
-                currentIndex: model.findIndex(wallpaper => wallpaper["id"] === kcm.settings.wallpaperPluginId)
-                displayText: model[currentIndex]["name"]
-
-                onActivated: index => {
-                    kcm.settings.wallpaperPluginId = model[index]["id"]
-                }
-
-                KCM.SettingStateBinding {
-                    configObject: kcm.settings
-                    settingName: "wallpaperPluginId"
-                }
+            Binding {
+                target: shellConfig.currentItem
+                when: shellConfig.currentItem.hasOwnProperty("formAlignmentGroup")
+                property: "formAlignmentGroup"
+                value: lockFormAlignmentGroup
             }
         }
 
+        Kirigami.FormLayout { // Kept for backward compatibility
+            id: parentLayout // Don't change needed for correct alignment with shell and wallpaper config
+        }
+
         WallpaperConfig {
+            id: wallpaperConfig
             sourceFile: kcm.wallpaperConfigFile
             configDialog: appearanceRoot.configDialog
             onConfigurationChanged: kcm.updateState()
             onConfigurationForceChanged: kcm.forceUpdateState()
             // Cancel out page margins so it touches the edges
             Layout.margins: -appearanceRoot.padding
+            Binding {
+                target: wallpaperConfig.currentItem
+                when: wallpaperConfig.currentItem.hasOwnProperty("formAlignmentGroup")
+                property: "formAlignmentGroup"
+                value: lockFormAlignmentGroup
+            }
         }
     }
 }
