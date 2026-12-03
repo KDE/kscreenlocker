@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-10-01 17:43+0000\n"
+"POT-Creation-Date: 2026-12-03 01:03+0000\n"
 "PO-Revision-Date: 2025-08-04 20:15+0400\n"
 "Last-Translator: Zayed Al-Saidi <zayed.alsaidi@gmail.com>\n"
 "Language-Team: ar\n"
@@ -75,24 +75,24 @@ msgstr ""
 "إذا نسيت التعليمات فيمكنك أن ترجع لهذه النافذة بالضغط على CTRL+ALT+F%2\n"
 "\n"
 
-#: ksldapp.cpp:117
+#: ksldapp.cpp:121
 #, kde-format
 msgctxt ""
 "Name of a category in System Settings' Shortcuts KCM; match it exactly"
 msgid "Session Management"
 msgstr "إدارة الجلسات"
 
-#: ksldapp.cpp:119
+#: ksldapp.cpp:123
 #, kde-format
 msgid "Lock Session"
 msgstr "قفل الجلسة"
 
-#: ksldapp.cpp:335
+#: ksldapp.cpp:339
 #, kde-format
 msgid "Screen locked"
 msgstr "قُفلت الشّاشة"
 
-#: ksldapp.cpp:363
+#: ksldapp.cpp:367
 #, kde-format
 msgid "Screen unlocked"
 msgstr "أُزيل قفل الشّاشة"

@@ -2,13 +2,13 @@
 # This file is distributed under the same license as the kscreenlocker package.
 #
 # Maris Nartiss <maris.kde@gmail.com>, 2019.
-# SPDX-FileCopyrightText: 2024, 2025 Toms Trasuns <toms.trasuns@posteo.net>
+# SPDX-FileCopyrightText: 2024-2026 Toms Trasuns <toms.trasuns@posteo.net>
 msgid ""
 msgstr ""
 "Project-Id-Version: kscreenlocker\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-09-15 00:46+0000\n"
-"PO-Revision-Date: 2025-08-22 15:03+0300\n"
+"PO-Revision-Date: 2026-11-30 15:29+0200\n"
 "Last-Translator: Toms Trasuns <toms.trasuns@posteo.net>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n != 0 ? 1 : "
 "2);\n"
-"X-Generator: Lokalize 25.08.0\n"
+"X-Generator: Lokalize 26.08.3\n"
 
 #: fallbacktheme/Greeter.qml:59
 msgid "Warning: Caps Lock on"
@@ -33,7 +33,7 @@ msgstr "Sesiju ir bloķējis %1"
 
 #: fallbacktheme/Greeter.qml:83
 msgid "Password"
-msgstr ""
+msgstr "Parole"
 
 #: fallbacktheme/Greeter.qml:101
 msgid "(or place your fingerprint on the reader)"
@@ -90,25 +90,25 @@ msgstr "Nerādīt bloķēšanas saskarni"
 #, kde-format
 msgctxt "authentication type in unlock dialogs"
 msgid "Password"
-msgstr ""
+msgstr "Parole"
 
 #: pamauthenticatormodel.cpp:60
 #, kde-format
 msgctxt "authentication type in unlock dialogs"
 msgid "Smartcard"
-msgstr ""
+msgstr "Viedkarte"
 
 #: pamauthenticatormodel.cpp:67
 #, kde-format
 msgctxt "authentication type in unlock dialogs"
 msgid "Fingerprint"
-msgstr ""
+msgstr "Pirksta nospiedums"
 
 #: pamauthenticatormodel.cpp:74
 #, kde-format
 msgctxt "authentication type in unlock dialogs - facial authentication"
 msgid "Face"
-msgstr ""
+msgstr "Seja"
 
 #: pamauthenticatormodel.cpp:82
 #, kde-format
@@ -116,7 +116,7 @@ msgctxt ""
 "authentication type in unlock dialogs - universal 2 factor authentication "
 "(yubikey etc)"
 msgid "Universal 2 Factor"
-msgstr ""
+msgstr "Universāla divfaktoru"
 
 #~ msgid "File descriptor for connecting to ksld."
 #~ msgstr "„klsd“ savienojuma datnes deskriptors."
