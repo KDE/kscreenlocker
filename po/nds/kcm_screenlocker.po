@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-09 08:27+0000\n"
+"POT-Creation-Date: 2026-12-04 15:26+0000\n"
 "PO-Revision-Date: 2014-08-11 12:49+0200\n"
 "Last-Translator: Sönke Dibbern <s_dibbern@web.de>\n"
 "Language-Team: Low Saxon <kde-i18n-nds@kde.org>\n"
@@ -146,69 +146,69 @@ msgctxt "@text:radiobutton Unit of the time input field"
 msgid "years"
 msgstr ""
 
-#: ui/main.qml:26
+#: ui/main.qml:23
 #, kde-format
 msgctxt "@action:button"
 msgid "Configure Appearance…"
 msgstr ""
 
-#: ui/main.qml:38
+#: ui/main.qml:33
 #, fuzzy, kde-format
 #| msgid "&Lock screen after:"
 msgid "Lock screen automatically:"
 msgstr "Schirm &afsluten na:"
 
-#: ui/main.qml:43
+#: ui/main.qml:40
 #, fuzzy, kde-format
 #| msgid "Never"
 msgctxt "Screen will not lock automatically"
 msgid "Never"
 msgstr "Nienich"
 
-#: ui/main.qml:44 ui/main.qml:130
+#: ui/main.qml:41 ui/main.qml:132
 #, fuzzy, kde-format
 #| msgid " min"
 msgid "1 minute"
 msgstr " Min."
 
-#: ui/main.qml:45
+#: ui/main.qml:42
 #, fuzzy, kde-format
 #| msgid " min"
 msgid "2 minutes"
 msgstr " Min."
 
-#: ui/main.qml:46 ui/main.qml:131
+#: ui/main.qml:43 ui/main.qml:133
 #, fuzzy, kde-format
 #| msgid " min"
 msgid "5 minutes"
 msgstr " Min."
 
-#: ui/main.qml:47
+#: ui/main.qml:44
 #, fuzzy, kde-format
 #| msgid " min"
 msgid "10 minutes"
 msgstr " Min."
 
-#: ui/main.qml:48 ui/main.qml:132
+#: ui/main.qml:45 ui/main.qml:134
 #, fuzzy, kde-format
 #| msgid " min"
 msgid "15 minutes"
 msgstr " Min."
 
-#: ui/main.qml:49
+#: ui/main.qml:46
 #, fuzzy, kde-format
 #| msgid " min"
 msgid "30 minutes"
 msgstr " Min."
 
-#: ui/main.qml:50 ui/main.qml:133
+#: ui/main.qml:47 ui/main.qml:135
 #, kde-format
 msgctxt ""
 "@option:combobox Choose a custom value outside the list of preset values"
 msgid "Custom…"
 msgstr ""
 
-#: ui/main.qml:69 ui/main.qml:169
+#: ui/main.qml:66 ui/main.qml:171
 #, fuzzy, kde-format
 #| msgid " min"
 msgid "%1 minute"
@@ -216,13 +216,13 @@ msgid_plural "%1 minutes"
 msgstr[0] " Min."
 msgstr[1] " Min."
 
-#: ui/main.qml:79 ui/main.qml:182
+#: ui/main.qml:76 ui/main.qml:184
 #, kde-format
 msgctxt "@title:window"
 msgid "Custom Duration"
 msgstr ""
 
-#: ui/main.qml:104
+#: ui/main.qml:105
 #, kde-format
 msgctxt "@option:check"
 msgid "Lock after waking from sleep"
@@ -234,32 +234,32 @@ msgctxt "First part of sentence \"Delay before password required: X minutes\""
 msgid "Delay before password required:"
 msgstr ""
 
-#: ui/main.qml:126
+#: ui/main.qml:128
 #, fuzzy, kde-format
 #| msgid "Re&quire password after locking:"
 msgctxt "The grace period is disabled"
 msgid "Require password immediately"
 msgstr "Na't &Passwoort fragen na't Afsluten na:"
 
-#: ui/main.qml:127
+#: ui/main.qml:129
 #, kde-format
 msgctxt "Password not required"
 msgid "Never require password"
 msgstr ""
 
-#: ui/main.qml:128
+#: ui/main.qml:130
 #, fuzzy, kde-format
 #| msgid " sec"
 msgid "5 seconds"
 msgstr " Sek."
 
-#: ui/main.qml:129
+#: ui/main.qml:131
 #, fuzzy, kde-format
 #| msgid " sec"
 msgid "30 seconds"
 msgstr " Sek."
 
-#: ui/main.qml:170
+#: ui/main.qml:172
 #, fuzzy, kde-format
 #| msgid " sec"
 msgid "%1 second"
@@ -267,7 +267,7 @@ msgid_plural "%1 seconds"
 msgstr[0] " Sek."
 msgstr[1] " Sek."
 
-#: ui/main.qml:217
+#: ui/main.qml:220
 #, kde-format
 msgid "Keyboard shortcut:"
 msgstr ""

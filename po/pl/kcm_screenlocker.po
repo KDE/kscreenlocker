@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-09 08:27+0000\n"
+"POT-Creation-Date: 2026-12-04 15:26+0000\n"
 "PO-Revision-Date: 2026-04-11 10:03+0200\n"
 "Last-Translator: Łukasz Wojniłowicz <lukasz.wojnilowicz@gmail.com>\n"
 "Language-Team: pl\n"
@@ -149,61 +149,61 @@ msgctxt "@text:radiobutton Unit of the time input field"
 msgid "years"
 msgstr "lata"
 
-#: ui/main.qml:26
+#: ui/main.qml:23
 #, kde-format
 msgctxt "@action:button"
 msgid "Configure Appearance…"
 msgstr "Ustawienia wyglądu…"
 
-#: ui/main.qml:38
+#: ui/main.qml:33
 #, kde-format
 msgid "Lock screen automatically:"
 msgstr "Sam zablokuj ekran po:"
 
-#: ui/main.qml:43
+#: ui/main.qml:40
 #, kde-format
 msgctxt "Screen will not lock automatically"
 msgid "Never"
 msgstr "Nigdy"
 
-#: ui/main.qml:44 ui/main.qml:130
+#: ui/main.qml:41 ui/main.qml:132
 #, kde-format
 msgid "1 minute"
 msgstr "1 minucie"
 
-#: ui/main.qml:45
+#: ui/main.qml:42
 #, kde-format
 msgid "2 minutes"
 msgstr "2 minutach"
 
-#: ui/main.qml:46 ui/main.qml:131
+#: ui/main.qml:43 ui/main.qml:133
 #, kde-format
 msgid "5 minutes"
 msgstr "5 minutach"
 
-#: ui/main.qml:47
+#: ui/main.qml:44
 #, kde-format
 msgid "10 minutes"
 msgstr "10 minutach"
 
-#: ui/main.qml:48 ui/main.qml:132
+#: ui/main.qml:45 ui/main.qml:134
 #, kde-format
 msgid "15 minutes"
 msgstr "15 minutach"
 
-#: ui/main.qml:49
+#: ui/main.qml:46
 #, kde-format
 msgid "30 minutes"
 msgstr "30 minutach"
 
-#: ui/main.qml:50 ui/main.qml:133
+#: ui/main.qml:47 ui/main.qml:135
 #, kde-format
 msgctxt ""
 "@option:combobox Choose a custom value outside the list of preset values"
 msgid "Custom…"
 msgstr "Innym czasie…"
 
-#: ui/main.qml:69 ui/main.qml:169
+#: ui/main.qml:66 ui/main.qml:171
 #, kde-format
 msgid "%1 minute"
 msgid_plural "%1 minutes"
@@ -211,13 +211,13 @@ msgstr[0] "%1 minucie"
 msgstr[1] "%1 minutach"
 msgstr[2] "%1 minutach"
 
-#: ui/main.qml:79 ui/main.qml:182
+#: ui/main.qml:76 ui/main.qml:184
 #, kde-format
 msgctxt "@title:window"
 msgid "Custom Duration"
 msgstr "Własny czas trwania"
 
-#: ui/main.qml:104
+#: ui/main.qml:105
 #, kde-format
 msgctxt "@option:check"
 msgid "Lock after waking from sleep"
@@ -229,29 +229,29 @@ msgctxt "First part of sentence \"Delay before password required: X minutes\""
 msgid "Delay before password required:"
 msgstr "Opóźnij przed zapytaniem o hasło:"
 
-#: ui/main.qml:126
+#: ui/main.qml:128
 #, kde-format
 msgctxt "The grace period is disabled"
 msgid "Require password immediately"
 msgstr "Pytaj o hasło natychmiastowo"
 
-#: ui/main.qml:127
+#: ui/main.qml:129
 #, kde-format
 msgctxt "Password not required"
 msgid "Never require password"
 msgstr "Nigdy nie pytaj o hasło"
 
-#: ui/main.qml:128
+#: ui/main.qml:130
 #, kde-format
 msgid "5 seconds"
 msgstr "5 sekund"
 
-#: ui/main.qml:129
+#: ui/main.qml:131
 #, kde-format
 msgid "30 seconds"
 msgstr "30 sekund"
 
-#: ui/main.qml:170
+#: ui/main.qml:172
 #, kde-format
 msgid "%1 second"
 msgid_plural "%1 seconds"
@@ -259,7 +259,7 @@ msgstr[0] "%1 sekundę"
 msgstr[1] "%1 sekundy"
 msgstr[2] "%1 sekund"
 
-#: ui/main.qml:217
+#: ui/main.qml:220
 #, kde-format
 msgid "Keyboard shortcut:"
 msgstr "Skrót klawiszowy:"
