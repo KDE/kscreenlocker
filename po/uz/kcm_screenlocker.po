@@ -1,0 +1,255 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR This file is copyright:
+# This file is distributed under the same license as the kscreenlocker package.
+# Mirzobek Idiyev <idiyevmh@gmail.com>, 2026.
+#
+# SPDX-FileCopyrightText: 2026 Mirzobek Idiyev <idiyevmh@gmail.com>
+msgid ""
+msgstr ""
+"Project-Id-Version: kscreenlocker\n"
+"Report-Msgid-Bugs-To: https://bugs.kde.org\n"
+"POT-Creation-Date: 2026-12-04 15:26+0000\n"
+"PO-Revision-Date: 2026-12-06 20:46+0500\n"
+"Last-Translator: Mirzobek Idiyev <idiyevmh@gmail.com>\n"
+"Language-Team: Uzbek (New Latin)\n"
+"Language: uz\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: ui/Appearance.qml:22
+#, kde-format
+msgctxt "@title"
+msgid "Appearance"
+msgstr "Taşqi köriniş"
+
+#: ui/Appearance.qml:41
+#, kde-format
+msgid "Wallpaper type:"
+msgstr "Fon rasmi turi:"
+
+#: ui/DurationPromptDialog.qml:131
+#, kde-format
+msgctxt "The unit of the time input field"
+msgid "millisecond"
+msgid_plural "milliseconds"
+msgstr[0] "millisoniya"
+msgstr[1] "millisoniya"
+
+#: ui/DurationPromptDialog.qml:133
+#, kde-format
+msgctxt "The unit of the time input field"
+msgid "second"
+msgid_plural "seconds"
+msgstr[0] "soniya"
+msgstr[1] "soniya"
+
+#: ui/DurationPromptDialog.qml:135
+#, kde-format
+msgctxt "The unit of the time input field"
+msgid "minute"
+msgid_plural "minutes"
+msgstr[0] "daqiqa"
+msgstr[1] "daqiqa"
+
+#: ui/DurationPromptDialog.qml:137
+#, kde-format
+msgctxt "The unit of the time input field"
+msgid "hour"
+msgid_plural "hours"
+msgstr[0] "soat"
+msgstr[1] "soat"
+
+#: ui/DurationPromptDialog.qml:139
+#, kde-format
+msgctxt "The unit of the time input field"
+msgid "day"
+msgid_plural "days"
+msgstr[0] "kun"
+msgstr[1] "kun"
+
+#: ui/DurationPromptDialog.qml:141
+#, kde-format
+msgctxt "The unit of the time input field"
+msgid "week"
+msgid_plural "weeks"
+msgstr[0] "hafta"
+msgstr[1] "hafta"
+
+#: ui/DurationPromptDialog.qml:143
+#, kde-format
+msgctxt "The unit of the time input field"
+msgid "month"
+msgid_plural "months"
+msgstr[0] "oy"
+msgstr[1] "oy"
+
+#: ui/DurationPromptDialog.qml:145
+#, kde-format
+msgctxt "The unit of the time input field"
+msgid "year"
+msgid_plural "years"
+msgstr[0] "yil"
+msgstr[1] "yil"
+
+#: ui/DurationPromptDialog.qml:172
+#, kde-format
+msgctxt "@text:radiobutton Unit of the time input field"
+msgid "milliseconds"
+msgstr "millisoniya"
+
+#: ui/DurationPromptDialog.qml:174
+#, kde-format
+msgctxt "@text:radiobutton Unit of the time input field"
+msgid "seconds"
+msgstr "soniya"
+
+#: ui/DurationPromptDialog.qml:176
+#, kde-format
+msgctxt "@text:radiobutton Unit of the time input field"
+msgid "minutes"
+msgstr "daqiqa"
+
+#: ui/DurationPromptDialog.qml:178
+#, kde-format
+msgctxt "@text:radiobutton Unit of the time input field"
+msgid "hours"
+msgstr "soat"
+
+#: ui/DurationPromptDialog.qml:180
+#, kde-format
+msgctxt "@text:radiobutton Unit of the time input field"
+msgid "days"
+msgstr "kun"
+
+#: ui/DurationPromptDialog.qml:182
+#, kde-format
+msgctxt "@text:radiobutton Unit of the time input field"
+msgid "weeks"
+msgstr "hafta"
+
+#: ui/DurationPromptDialog.qml:184
+#, kde-format
+msgctxt "@text:radiobutton Unit of the time input field"
+msgid "months"
+msgstr "oy"
+
+#: ui/DurationPromptDialog.qml:186
+#, kde-format
+msgctxt "@text:radiobutton Unit of the time input field"
+msgid "years"
+msgstr "yil"
+
+#: ui/main.qml:23
+#, kde-format
+msgctxt "@action:button"
+msgid "Configure Appearance…"
+msgstr "Taşqi körinişni sozlaş…"
+
+#: ui/main.qml:33
+#, kde-format
+msgid "Lock screen automatically:"
+msgstr "Ekranni avtomatik qulflaş:"
+
+#: ui/main.qml:40
+#, kde-format
+msgctxt "Screen will not lock automatically"
+msgid "Never"
+msgstr "Heç qaçon"
+
+#: ui/main.qml:41 ui/main.qml:132
+#, kde-format
+msgid "1 minute"
+msgstr "1 daqiqa"
+
+#: ui/main.qml:42
+#, kde-format
+msgid "2 minutes"
+msgstr "2 daqiqa"
+
+#: ui/main.qml:43 ui/main.qml:133
+#, kde-format
+msgid "5 minutes"
+msgstr "5 daqiqa"
+
+#: ui/main.qml:44
+#, kde-format
+msgid "10 minutes"
+msgstr "10 daqiqa"
+
+#: ui/main.qml:45 ui/main.qml:134
+#, kde-format
+msgid "15 minutes"
+msgstr "15 daqiqa"
+
+#: ui/main.qml:46
+#, kde-format
+msgid "30 minutes"
+msgstr "30 daqiqa"
+
+#: ui/main.qml:47 ui/main.qml:135
+#, kde-format
+msgctxt ""
+"@option:combobox Choose a custom value outside the list of preset values"
+msgid "Custom…"
+msgstr "Boşqa…"
+
+#: ui/main.qml:66 ui/main.qml:171
+#, kde-format
+msgid "%1 minute"
+msgid_plural "%1 minutes"
+msgstr[0] "%1 daqiqa"
+msgstr[1] "%1 daqiqa"
+
+#: ui/main.qml:76 ui/main.qml:184
+#, kde-format
+msgctxt "@title:window"
+msgid "Custom Duration"
+msgstr "Maxsus davomiylik"
+
+#: ui/main.qml:105
+#, kde-format
+msgctxt "@option:check"
+msgid "Lock after waking from sleep"
+msgstr "Uyqudan uyğongandan söng qulflaş"
+
+#: ui/main.qml:121
+#, kde-format
+msgctxt "First part of sentence \"Delay before password required: X minutes\""
+msgid "Delay before password required:"
+msgstr "Parol talab qilinişidan oldingi keçikiş:"
+
+#: ui/main.qml:128
+#, kde-format
+msgctxt "The grace period is disabled"
+msgid "Require password immediately"
+msgstr "Darhol parol talab qiliş"
+
+#: ui/main.qml:129
+#, kde-format
+msgctxt "Password not required"
+msgid "Never require password"
+msgstr "Heç qaçon parol talab qilmaslik"
+
+#: ui/main.qml:130
+#, kde-format
+msgid "5 seconds"
+msgstr "5 soniya"
+
+#: ui/main.qml:131
+#, kde-format
+msgid "30 seconds"
+msgstr "30 soniya"
+
+#: ui/main.qml:172
+#, kde-format
+msgid "%1 second"
+msgid_plural "%1 seconds"
+msgstr[0] "%1 soniya"
+msgstr[1] "%1 soniya"
+
+#: ui/main.qml:220
+#, kde-format
+msgid "Keyboard shortcut:"
+msgstr "Klaviatura tezkor tugmasi:"

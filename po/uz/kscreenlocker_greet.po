@@ -1,0 +1,120 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR This file is copyright:
+# This file is distributed under the same license as the kscreenlocker package.
+# Mirzobek Idiyev <idiyevmh@gmail.com>, 2026.
+#
+# SPDX-FileCopyrightText: 2026 Mirzobek Idiyev <idiyevmh@gmail.com>
+msgid ""
+msgstr ""
+"Project-Id-Version: kscreenlocker\n"
+"Report-Msgid-Bugs-To: https://bugs.kde.org\n"
+"POT-Creation-Date: 2026-09-15 00:46+0000\n"
+"PO-Revision-Date: 2026-12-06 20:46+0500\n"
+"Last-Translator: Mirzobek Idiyev <idiyevmh@gmail.com>\n"
+"Language-Team: Uzbek (New Latin)\n"
+"Language: uz\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: fallbacktheme/Greeter.qml:59
+msgid "Warning: Caps Lock on"
+msgstr "Ogohlantiriş: Caps Lock yoqilgan"
+
+#: fallbacktheme/Greeter.qml:75
+msgid "The session is locked"
+msgstr "Seans qulflangan"
+
+#: fallbacktheme/Greeter.qml:76
+msgid "The session has been locked by %1"
+msgstr "Seans %1 tomonidan qulflangan"
+
+#: fallbacktheme/Greeter.qml:83
+msgid "Password"
+msgstr "Parol"
+
+#: fallbacktheme/Greeter.qml:101
+msgid "(or place your fingerprint on the reader)"
+msgstr "(yoki barmoq izingizni öqigiçga qöying)"
+
+#: fallbacktheme/Greeter.qml:107
+msgid "(or use your smartcard)"
+msgstr "(yoki smart-kartangizdan foydalaning)"
+
+#: fallbacktheme/Greeter.qml:116
+msgid "&Switch Users"
+msgstr "&Foydalanuvçini almaştiriş"
+
+#: fallbacktheme/Greeter.qml:123
+msgid "Un&lock"
+msgstr "&Qulfdan çiqariş"
+
+#: fallbacktheme/Greeter.qml:135
+msgid "Unlocking failed"
+msgstr "Qulfdan çiqariş amalga oşmadi"
+
+#: main.cpp:102
+#, kde-format
+msgid "Greeter for the KDE Plasma Workspaces Screen locker"
+msgstr "KDE Plasma iş maydonlari ekran qulflagiçi uçun salomlaşiş oynasi"
+
+#: main.cpp:106
+#, kde-format
+msgid "Starts the greeter in testing mode"
+msgstr "Salomlaşiş oynasini sinov rejimida işga tuşiradi"
+
+#: main.cpp:109
+#, kde-format
+msgid "Starts the greeter with the selected shell theme (only in Testing mode)"
+msgstr ""
+"Salomlaşiş oynasini tanlangan qobiq mavzusi bilan işga tuşiradi (faqat Sinov "
+"rejimida)"
+
+#: main.cpp:113
+#, kde-format
+msgid "Lock immediately, ignoring any grace time etc."
+msgstr ""
+"Har qanday imtiyozli vaqt va boşqalarni eʼtiborsiz qoldirib, darhol qulflaş."
+
+#: main.cpp:115
+#, kde-format
+msgid "Delay till the lock user interface gets shown in milliseconds."
+msgstr "Qulflaş interfeysi körsatilgunça bölgan keçikiş (millisoniyalarda)."
+
+#: main.cpp:118
+#, kde-format
+msgid "Don't show any lock user interface."
+msgstr "Heç qanday qulflaş interfeysini körsatmaslik."
+
+#: pamauthenticatormodel.cpp:51
+#, kde-format
+msgctxt "authentication type in unlock dialogs"
+msgid "Password"
+msgstr "Parol"
+
+#: pamauthenticatormodel.cpp:60
+#, kde-format
+msgctxt "authentication type in unlock dialogs"
+msgid "Smartcard"
+msgstr "Smart-karta"
+
+#: pamauthenticatormodel.cpp:67
+#, kde-format
+msgctxt "authentication type in unlock dialogs"
+msgid "Fingerprint"
+msgstr "Barmoq izi"
+
+#: pamauthenticatormodel.cpp:74
+#, kde-format
+msgctxt "authentication type in unlock dialogs - facial authentication"
+msgid "Face"
+msgstr "Yuz orqali"
+
+#: pamauthenticatormodel.cpp:82
+#, kde-format
+msgctxt ""
+"authentication type in unlock dialogs - universal 2 factor authentication "
+"(yubikey etc)"
+msgid "Universal 2 Factor"
+msgstr "Universal 2-omilli (U2F)"
