@@ -28,8 +28,7 @@ ecm_mark_as_test(authenticatorsTest)
 # PamTest
 #######################################
 
-pkg_search_module(PamWrapper REQUIRED pam_wrapper>=1.1.6)
-pkg_get_variable(PamWrapperModuleDir pam_wrapper "modules")
+find_package(pam_wrapper 1.1.6 REQUIRED)
 # We use a different target dir so we can QFINDTESTDATA the two dirs separately
 configure_file(data/test_service.in services/test_service)
 add_executable(pamTest pamtest.cpp)
