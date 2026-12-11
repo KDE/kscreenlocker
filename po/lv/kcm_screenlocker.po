@@ -184,17 +184,17 @@ msgstr "5 minūtēm"
 #: ui/main.qml:44
 #, kde-format
 msgid "10 minutes"
-msgstr "10 minūšu"
+msgstr "10 minūtēm"
 
 #: ui/main.qml:45 ui/main.qml:134
 #, kde-format
 msgid "15 minutes"
-msgstr "15 minūšu"
+msgstr "15 minūtēm"
 
 #: ui/main.qml:46
 #, kde-format
 msgid "30 minutes"
-msgstr "30 minūšu"
+msgstr "30 minūtēm"
 
 #: ui/main.qml:47 ui/main.qml:135
 #, kde-format
@@ -215,7 +215,7 @@ msgstr[2] "%1 minūšu"
 #, kde-format
 msgctxt "@title:window"
 msgid "Custom Duration"
-msgstr "Noklusējuma ilgums"
+msgstr "Pielāgots ilgums"
 
 #: ui/main.qml:105
 #, kde-format
@@ -249,7 +249,7 @@ msgstr "5 sekundes"
 #: ui/main.qml:131
 #, kde-format
 msgid "30 seconds"
-msgstr "30 sekunžu"
+msgstr "30 sekundes"
 
 #: ui/main.qml:172
 #, kde-format

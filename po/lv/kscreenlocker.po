@@ -42,7 +42,7 @@ msgid ""
 "\n"
 msgstr ""
 "Ekrāna slēdzējs ir bojāts un ekrāna atslēgšana vairs nav iespējama.\n"
-"Lai ekrānu atslēgtu, pārslēdzieties uz virtuālā termināli (piemēram, „Ctrl"
+"Lai ekrānu atslēgtu, pārslēdzieties uz virtuālo termināli (piemēram, „Ctrl"
 "+Alt+F%1“),\n"
 "ierakstieties kā saknes lietotājs un izpildiet komandu:\n"
 "\n"
@@ -108,7 +108,7 @@ msgstr "Ekrāna slēdzējs"
 #: logind.cpp:162
 #, kde-format
 msgid "Ensuring that the screen gets locked before going to sleep"
-msgstr "Nodrošināt, ka ekrāns tiek slēgts pirms dators aizmieg"
+msgstr "Nodrošināt, ka ekrāns tiek slēgts, pirms dators iemieg"
 
 #~ msgid "Screen lock enabled"
 #~ msgstr "Ekrāna slēdzējs ir iespējots"
