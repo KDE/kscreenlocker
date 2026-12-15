@@ -3,13 +3,14 @@
 #
 # Maris Nartiss <maris.kde@gmail.com>, 2019.
 # SPDX-FileCopyrightText: 2024-2026 Toms Trasuns <toms.trasuns@posteo.net>
+# SPDX-FileCopyrightText: 2026 Rihards Priedītis <rprieditis@gmail.com>
 msgid ""
 msgstr ""
 "Project-Id-Version: kscreenlocker\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-09-15 00:46+0000\n"
-"PO-Revision-Date: 2026-11-30 15:29+0200\n"
-"Last-Translator: Toms Trasuns <toms.trasuns@posteo.net>\n"
+"PO-Revision-Date: 2026-12-13 10:32+0200\n"
+"Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
 "MIME-Version: 1.0\n"
@@ -74,17 +75,17 @@ msgstr ""
 #: main.cpp:113
 #, kde-format
 msgid "Lock immediately, ignoring any grace time etc."
-msgstr "Bloķēt nekavējoties. Ignorēt jebkādu gaidīšanas laiku u.tml."
+msgstr "Bloķēt nekavējoties, ignorējot jebkādu nogaidīšanas laiku u. tml."
 
 #: main.cpp:115
 #, kde-format
 msgid "Delay till the lock user interface gets shown in milliseconds."
-msgstr "Noildze bloķēšanas saskarnes parādīšanai (milisekundēs)."
+msgstr "Aizture (milisekundēs) pirms bloķēšanas saskarnes parādīšanas."
 
 #: main.cpp:118
 #, kde-format
 msgid "Don't show any lock user interface."
-msgstr "Nerādīt bloķēšanas saskarni"
+msgstr "Nerādīt bloķēšanas saskarni."
 
 #: pamauthenticatormodel.cpp:51
 #, kde-format
@@ -116,7 +117,7 @@ msgctxt ""
 "authentication type in unlock dialogs - universal 2 factor authentication "
 "(yubikey etc)"
 msgid "Universal 2 Factor"
-msgstr "Universāla divfaktoru"
+msgstr "Universālais otrais faktors"
 
 #~ msgid "File descriptor for connecting to ksld."
 #~ msgstr "„klsd“ savienojuma datnes deskriptors."
