@@ -43,17 +43,6 @@ SPDX-License-Identifier: GPL-2.0-or-later
 namespace ScreenLocker
 {
 
-QString establishLockToString(EstablishLock establishLock)
-{
-    switch (establishLock) {
-    case EstablishLock::Immediate:
-        return QStringLiteral("Immediate");
-    case EstablishLock::Delayed:
-        return QStringLiteral("Delayed");
-    }
-    Q_UNREACHABLE();
-}
-
 static const QString s_qtQuickBackend = QStringLiteral("QT_QUICK_BACKEND");
 
 static KSldApp *s_instance = nullptr;
@@ -321,7 +310,7 @@ void KSldApp::configure()
 
 void KSldApp::lock(EstablishLock establishLock)
 {
-    qCDebug(KSCREENLOCKER) << "lock called with establishLock:" << establishLockToString(establishLock);
+    qCDebug(KSCREENLOCKER) << "lock called with establishLock:" << establishLock;
 
     if (lockState() != Unlocked) {
         // already locked or acquiring lock, no need to lock again
@@ -392,7 +381,7 @@ void KSldApp::setWaylandFd(int fd)
 
 void KSldApp::startLockProcess(EstablishLock establishLock)
 {
-    qCDebug(KSCREENLOCKER) << "Starting lock process with establishLock:" << establishLockToString(establishLock);
+    qCDebug(KSCREENLOCKER) << "Starting lock process with establishLock:" << establishLock;
 
     Q_EMIT aboutToStartGreeter();
 
