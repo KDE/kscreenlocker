@@ -22,6 +22,7 @@ class PowerManagementInhibition;
 
 namespace ScreenLocker
 {
+Q_NAMESPACE
 
 /**
  * Enum for the different ways to establish a lock.
@@ -37,11 +38,7 @@ enum class EstablishLock {
      */
     Delayed,
 };
-
-/**
- * @returns a string representation of the given EstablishLock value.
- **/
-QString establishLockToString(EstablishLock establishLock);
+Q_ENUM_NS(EstablishLock)
 
 class EmergencyWindow;
 /**
