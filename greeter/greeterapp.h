@@ -20,8 +20,7 @@ class Registry;
 }
 
 class QQuickItem;
-
-class KConfigPropertyMap;
+class QProcess;
 
 class Authenticator;
 class LogindIntegration;
@@ -30,7 +29,6 @@ class PamAuthenticators;
 
 namespace ScreenLocker
 {
-class WallpaperIntegration;
 class ShellIntegration;
 
 class UnlockApp : public QGuiApplication
@@ -41,6 +39,7 @@ public:
     ~UnlockApp() override;
 
     void initialViewSetup();
+    void launchWallpaper();
 
     void setTesting(bool enable);
     void setShell(const QString &shell);
@@ -70,7 +69,7 @@ private Q_SLOTS:
 
 private:
     void initialize();
-    QQuickItem *loadWallpaperPlugin(QObject *parent, int width, int height, KConfigPropertyMap *config);
+    void closeWallpaperSocket();
     void screenGeometryChanged(QScreen *screen, const QRect &geo);
     QWindow *getActiveScreen();
 
@@ -86,7 +85,8 @@ private:
 
     QString m_userName, m_userImage;
 
-    KPackage::Package m_wallpaperPackage;
+    int m_wallpaperSocketFd = -1;
+    QProcess *m_wallpaperProcess = nullptr;
     ShellIntegration *m_shellIntegration;
     LogindIntegration *m_logindIntegration;
     std::shared_ptr<QQmlEngine> m_engine;

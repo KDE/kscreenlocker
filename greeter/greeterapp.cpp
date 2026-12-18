@@ -8,21 +8,20 @@ SPDX-License-Identifier: GPL-2.0-or-later
 #include "kscreensaversettingsbase.h"
 #include "noaccessnetworkaccessmanagerfactory.h"
 #include "shell_integration.h"
-#include "wallpaper_integration.h"
 
 #include "../logind.h"
 
 #include <config-kscreenlocker.h>
+#include <fcntl.h>
 #include <iostream>
-#include <unistd.h>
 #include <kscreenlocker_greet_logging.h>
+#include <signal.h>
+#include <sys/prctl.h>
+#include <unistd.h>
 
 #include <LayerShellQt/Window>
 
 // KDE
-#include <KAuthorized>
-#include <KConfigLoader>
-#include <KConfigPropertyMap>
 #include <KCrash>
 #include <KLocalizedContext>
 #include <KLocalizedQmlContext>
@@ -38,19 +37,18 @@ SPDX-License-Identifier: GPL-2.0-or-later
 #include <PlasmaQuick/PlasmaQuick>
 
 // Qt
-#include <QAbstractNativeEventFilter>
 #include <QClipboard>
 #include <QDBusConnection>
-#include <QFile>
 #include <QKeyEvent>
 #include <QMimeData>
-#include <QThread>
+#include <QProcess>
+#include <QProcessEnvironment>
 #include <QTimer>
+#include <QtEnvironmentVariables>
 #include <qscreen.h>
 
 #include <QQmlContext>
 #include <QQmlEngine>
-#include <QQmlExpression>
 #include <QQmlProperty>
 #include <QQuickItem>
 #include <QQuickView>
@@ -177,6 +175,15 @@ UnlockApp::UnlockApp(int &argc, char **argv)
 
 UnlockApp::~UnlockApp()
 {
+    if (m_wallpaperProcess && m_wallpaperProcess->state() != QProcess::NotRunning) {
+        m_wallpaperProcess->terminate();
+        if (!m_wallpaperProcess->waitForFinished(1000)) {
+            m_wallpaperProcess->kill();
+            m_wallpaperProcess->waitForFinished();
+        }
+    }
+    closeWallpaperSocket();
+
     // workaround QTBUG-55460
     // will be fixed when themes port to QQC2
     for (auto view : std::as_const(m_views)) {
@@ -192,9 +199,6 @@ void UnlockApp::initialize()
     KScreenSaverSettingsBase::self()->load();
 
     setShell(m_shellIntegration->defaultShell());
-
-    m_wallpaperPackage = KPackage::PackageLoader::self()->loadPackage(QStringLiteral("Plasma/Wallpaper"));
-    m_wallpaperPackage.setPath(KScreenSaverSettingsBase::self()->wallpaperPluginId());
 
     const KUser user;
     const QString fullName = user.property(KUser::FullName).toString();
@@ -212,6 +216,74 @@ void UnlockApp::initialize()
                                           SLOT(osdProgress(QString, int, int, QString)));
     QDBusConnection::sessionBus()
         .connect(s_plasmaShellService, s_osdServicePath, s_osdServiceInterface, QStringLiteral("osdText"), this, SLOT(osdText(QString, QString)));
+}
+
+static void setCloseOnExec(int fd, bool enabled)
+{
+    if (fd < 0) {
+        return;
+    }
+
+    const int flags = fcntl(fd, F_GETFD);
+    if (flags >= 0) {
+        const int updatedFlags = enabled ? flags | FD_CLOEXEC : flags & ~FD_CLOEXEC;
+        if (updatedFlags != flags) {
+            fcntl(fd, F_SETFD, updatedFlags);
+        }
+    }
+}
+
+void UnlockApp::launchWallpaper()
+{
+    m_wallpaperProcess = new QProcess(this);
+    auto environment = QProcessEnvironment::systemEnvironment();
+
+    const int greeterSocket = static_cast<int>(qEnvironmentVariableIntegerValue("WAYLAND_SOCKET").value_or(-1));
+    const int wallpaperSocket = static_cast<int>(qEnvironmentVariableIntegerValue(WALLPAPER_WAYLAND_SOCKET_ENV).value_or(-1));
+    // Don't leak them into the wallpaper process.
+    setCloseOnExec(greeterSocket, true);
+    setCloseOnExec(wallpaperSocket, true);
+    environment.remove(QStringLiteral(WALLPAPER_WAYLAND_SOCKET_ENV));
+
+    if (wallpaperSocket > -1) {
+        environment.insert(QStringLiteral("WAYLAND_SOCKET"), QString::number(wallpaperSocket));
+        m_wallpaperSocketFd = wallpaperSocket;
+    } else {
+        environment.remove(QStringLiteral("WAYLAND_SOCKET"));
+    }
+
+    const pid_t parentPid = getpid();
+    m_wallpaperProcess->setChildProcessModifier([wallpaperSocket, parentPid] {
+        // Terminate plasma-wallpaper if the greeter crashes.
+        if (prctl(PR_SET_PDEATHSIG, SIGTERM) != 0 || getppid() != parentPid) {
+            _exit(127);
+        }
+        setCloseOnExec(wallpaperSocket, false);
+    });
+
+    m_wallpaperProcess->setProcessEnvironment(environment);
+    connect(m_wallpaperProcess, &QProcess::started, this, &UnlockApp::closeWallpaperSocket);
+    connect(m_wallpaperProcess, &QProcess::errorOccurred, this, [this](QProcess::ProcessError error) {
+        if (error == QProcess::FailedToStart) {
+            qCWarning(KSCREENLOCKER_GREET) << "Failed to start plasma-wallpaper:" << m_wallpaperProcess->errorString();
+            closeWallpaperSocket();
+        }
+    });
+    m_wallpaperProcess->start(QStringLiteral(PLASMA_WALLPAPER_BIN),
+                              {QStringLiteral("-c"),
+                               QStringLiteral("kscreenlockerrc"), //
+                               QStringLiteral("--layer"),
+                               QStringLiteral("top"), //
+                               QStringLiteral("--force-image-animation"), //
+                               QStringLiteral("--no-dbus")});
+}
+
+void UnlockApp::closeWallpaperSocket()
+{
+    if (m_wallpaperSocketFd > -1) {
+        close(m_wallpaperSocketFd);
+        m_wallpaperSocketFd = -1;
+    }
 }
 
 QWindow *UnlockApp::getActiveScreen()
@@ -233,36 +305,6 @@ QWindow *UnlockApp::getActiveScreen()
     }
 
     return activeScreen;
-}
-
-QQuickItem *UnlockApp::loadWallpaperPlugin(QObject *parent, int width, int height, KConfigPropertyMap *config)
-{
-    if (!m_wallpaperPackage.isValid()) {
-        qCWarning(KSCREENLOCKER_GREET) << "Error loading the wallpaper, no valid package loaded";
-        return nullptr;
-    }
-
-    QQmlComponent component(m_engine.get(), QUrl::fromLocalFile(m_wallpaperPackage.filePath("mainscript")));
-
-    auto context = new QQmlContext(m_engine.get(), parent);
-
-    auto obj = component.beginCreate(context);
-    context->setContextProperty(QStringLiteral("wallpaper"), obj);
-
-    // initialize with our size to avoid as much resize events as possible
-    component.setInitialProperties(obj,
-                                   {
-                                       {QStringLiteral("width"), width},
-                                       {QStringLiteral("height"), height},
-                                       {u"configuration"_s, QVariant::fromValue(config)},
-                                       {u"pluginName"_s, KScreenSaverSettingsBase::self()->wallpaperPluginId()},
-                                   });
-
-    obj->setParent(parent);
-
-    component.completeCreate();
-
-    return qobject_cast<QQuickItem *>(obj);
 }
 
 void UnlockApp::initialViewSetup()
@@ -294,7 +336,7 @@ QQuickView *UnlockApp::createViewForScreen(QScreen *screen)
     // create the view
     auto *view = new QQuickView(m_engine.get(), nullptr);
 
-    view->setColor(Qt::black);
+    view->setColor(Qt::transparent);
     view->setScreen(screen);
     view->setGeometry(screen->geometry());
 
@@ -330,36 +372,6 @@ QQuickView *UnlockApp::createViewForScreen(QScreen *screen)
     context->setContextProperty(QStringLiteral("authenticator"), m_authenticators);
     context->setContextProperty(QStringLiteral("config"), m_shellIntegration->configuration());
 
-    const KConfigGroup cfg = KScreenSaverSettingsBase::self()
-                                 ->sharedConfig()
-                                 ->group(QStringLiteral("Greeter"))
-                                 .group(QStringLiteral("Wallpaper"))
-                                 .group(KScreenSaverSettingsBase::self()->wallpaperPluginId());
-
-    auto configLoader = [&] {
-        const QString xmlPath = m_wallpaperPackage.filePath(QByteArrayLiteral("config"), QStringLiteral("main.xml"));
-        if (xmlPath.isEmpty()) {
-            return new KConfigLoader(cfg, nullptr, this);
-        }
-        QFile file(xmlPath);
-        return new KConfigLoader(cfg, &file, this);
-    }();
-
-    KConfigPropertyMap *config = new KConfigPropertyMap(configLoader, this);
-    // potd (picture of the day) is using a kded to monitor changes and
-    // cache data for the lockscreen. Let's notify it.
-    config->setNotify(true);
-
-    // keep lockscreen animated wallpapers from pausing
-    if (KScreenSaverSettingsBase::self()->wallpaperPluginId() == QStringLiteral("org.kde.image")) {
-        if (!cfg.hasKey("ForceImageAnimation")) {
-            config->insert(QStringLiteral("ForceImageAnimation"), true);
-        }
-    }
-
-    auto wallpaperItem = loadWallpaperPlugin(view, view->width(), view->height(), config);
-    view->rootContext()->setContextProperty(QStringLiteral("wallpaper"), wallpaperItem);
-
     view->setSource(m_mainQmlPath);
     // on error, load the fallback lockscreen to not lock the user out of the system
     if (view->status() != QQuickView::Ready) {
@@ -382,18 +394,6 @@ QQuickView *UnlockApp::createViewForScreen(QScreen *screen)
         }
     }
     view->setResizeMode(QQuickView::SizeRootObjectToView);
-
-    if (wallpaperItem) {
-        // we need to set this wallpaper properties separately after the lockscreen QML is loaded
-        // this is because we need to anchor to the view that gets loaded
-        wallpaperItem->setParentItem(view->rootObject());
-        wallpaperItem->setZ(-1000);
-
-        // set anchors
-        QQmlExpression expr(qmlContext(wallpaperItem), wallpaperItem, QStringLiteral("parent"));
-        QQmlProperty prop(wallpaperItem, QStringLiteral("anchors.fill"));
-        prop.write(expr.evaluate());
-    }
 
     QQmlProperty lockProperty(view->rootObject(), QStringLiteral("locked"));
     lockProperty.write(m_immediateLock || (!m_noLock && !m_delayedLockTimer));

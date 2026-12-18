@@ -168,6 +168,9 @@ int main(int argc, char *argv[])
         app.setGraceTime(graceTime);
     }
 
+    if (!parser.isSet(testingOption)) {
+        app.launchWallpaper();
+    }
     app.initialViewSetup();
 
     // This allow ksmserver to know when the application has actually finished setting itself up.

@@ -77,6 +77,9 @@ KSldApp::~KSldApp()
     if (m_waylandFd != -1) {
         close(m_waylandFd);
     }
+    if (m_waylandWallpaperFd != -1) {
+        close(m_waylandWallpaperFd);
+    }
 }
 
 void KSldApp::cleanUp()
@@ -379,6 +382,20 @@ void KSldApp::setWaylandFd(int fd)
     m_waylandFd = fd;
 }
 
+void KSldApp::setWaylandWallpaperFd(int fd)
+{
+    qCDebug(KSCREENLOCKER) << "Setting lockscreen wallpaper Wayland fd:" << fd;
+    if (m_waylandWallpaperFd == fd) {
+        return;
+    }
+
+    if (m_waylandWallpaperFd != -1) {
+        close(m_waylandWallpaperFd);
+    }
+
+    m_waylandWallpaperFd = fd;
+}
+
 void KSldApp::startLockProcess(EstablishLock establishLock)
 {
     qCDebug(KSCREENLOCKER) << "Starting lock process with establishLock:" << establishLock;
@@ -391,12 +408,24 @@ void KSldApp::startLockProcess(EstablishLock establishLock)
     Q_ASSERT(waylandFd != -1);
     env.insert(QStringLiteral("WAYLAND_SOCKET"), QString::number(waylandFd));
 
+    const int wallpaperFd = m_waylandWallpaperFd;
+    if (wallpaperFd >= 0) {
+        env.insert(QStringLiteral(WALLPAPER_WAYLAND_SOCKET_ENV), QString::number(wallpaperFd));
+    } else {
+        env.remove(QStringLiteral(WALLPAPER_WAYLAND_SOCKET_ENV));
+    }
+
     // Let only the greeter inherit the fd. Don't fail the start on error: FailedToStart
     // unlocks the session, while a greeter that cannot connect is restarted.
-    m_lockProcess->setChildProcessModifier([waylandFd]() {
-        const int flags = fcntl(waylandFd, F_GETFD);
-        if (flags >= 0) {
-            fcntl(waylandFd, F_SETFD, flags & ~FD_CLOEXEC);
+    m_lockProcess->setChildProcessModifier([waylandFd, wallpaperFd]() {
+        for (const int fd : {waylandFd, wallpaperFd}) {
+            if (fd < 0) {
+                continue;
+            }
+            const int flags = fcntl(fd, F_GETFD);
+            if (flags >= 0) {
+                fcntl(fd, F_SETFD, flags & ~FD_CLOEXEC);
+            }
         }
     });
 

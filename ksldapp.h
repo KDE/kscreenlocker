@@ -122,6 +122,12 @@ public:
     void setWaylandFd(int fd);
 
     /**
+     * Sets the Wayland file descriptor for the lockscreen wallpaper process.
+     * KSldApp takes ownership of @p fd and closes the previous one.
+     */
+    void setWaylandWallpaperFd(int fd);
+
+    /**
      * @brief Sets the environment for the greeter process.
      *
      * @param env The QProcessEnvironment object containing the environment
@@ -397,6 +403,11 @@ private:
      * lock window.
      */
     int m_waylandFd = -1;
+
+    /**
+     * Wayland connection used exclusively by the lockscreen wallpaper.
+     */
+    int m_waylandWallpaperFd = -1;
 
     // for auto tests
     friend KSldTest;
