@@ -276,6 +276,9 @@ void PamAuthenticator::ErrorMessage(const QString &msg)
 
 QString PamAuthenticator::promptInternal(const QString &msg, bool isSecret)
 {
+    setDelayedReply(true);
+    m_pendingPrompt = message();
+
     setBusy(false);
 
     if (isSecret) {
@@ -291,9 +294,6 @@ QString PamAuthenticator::promptInternal(const QString &msg, bool isSecret)
             qUtf8Printable(m_service),
             (isSecret ? "Echo-off prompt" : "Echo-on prompt"),
             qUtf8Printable(msg));
-
-    setDelayedReply(true);
-    m_pendingPrompt = message();
 
     return {};
 }
