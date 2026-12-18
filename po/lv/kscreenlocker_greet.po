@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: kscreenlocker\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-09-15 00:46+0000\n"
-"PO-Revision-Date: 2026-12-13 10:32+0200\n"
+"PO-Revision-Date: 2026-12-16 10:15+0200\n"
 "Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
@@ -22,7 +22,7 @@ msgstr ""
 
 #: fallbacktheme/Greeter.qml:59
 msgid "Warning: Caps Lock on"
-msgstr "Uzmanību: ir ieslēgts burtslēga taustiņš"
+msgstr "Brīdinājums: ir ieslēgts burtslēga taustiņš"
 
 #: fallbacktheme/Greeter.qml:75
 msgid "The session is locked"
@@ -59,7 +59,7 @@ msgstr "Atbloķēšana neizdevās"
 #: main.cpp:102
 #, kde-format
 msgid "Greeter for the KDE Plasma Workspaces Screen locker"
-msgstr "KDE „Plasma“ darbvirsmas ekrāna bloķētāja sveicinātājs"
+msgstr "KDE „Plasma“ darbvirsmas ekrāna slēdzēja sveicinātājs"
 
 #: main.cpp:106
 #, kde-format
