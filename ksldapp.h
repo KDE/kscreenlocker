@@ -175,7 +175,7 @@ public:
      * and sets the event as accepted if the key event is handled.
      *
      * @param event The event to be handled.
-     * @return Returns false to indicate that the event was not handled by this function.
+     * @return The result of QObject::event().
      */
     bool event(QEvent *event) override;
 

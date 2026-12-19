@@ -534,7 +534,7 @@ bool KSldApp::event(QEvent *event)
             event->setAccepted(true);
         }
     }
-    return false;
+    return QObject::event(event);
 }
 
 } // namespace
