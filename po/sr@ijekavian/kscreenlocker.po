@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kscreenlocker\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-03 01:03+0000\n"
+"POT-Creation-Date: 2026-12-19 01:02+0000\n"
 "PO-Revision-Date: 2026-10-03 22:09+0200\n"
 "Last-Translator: Nemanja Hiršl <nemhirsl@gmail.com>\n"
 "Language-Team: Serbian <kde-i18n-sr@kde.org>\n"
@@ -76,24 +76,24 @@ msgstr ""
 "притиском на Ctrl+Alt+F%3\n"
 "\n"
 
-#: ksldapp.cpp:121
+#: ksldapp.cpp:110
 #, kde-format
 msgctxt ""
 "Name of a category in System Settings' Shortcuts KCM; match it exactly"
 msgid "Session Management"
 msgstr "Управљање сесијама"
 
-#: ksldapp.cpp:123
+#: ksldapp.cpp:112
 #, kde-format
 msgid "Lock Session"
 msgstr "Закључај сесију"
 
-#: ksldapp.cpp:339
+#: ksldapp.cpp:328
 #, kde-format
 msgid "Screen locked"
 msgstr "Екран закључан"
 
-#: ksldapp.cpp:367
+#: ksldapp.cpp:356
 #, kde-format
 msgid "Screen unlocked"
 msgstr "Екран откључан"
