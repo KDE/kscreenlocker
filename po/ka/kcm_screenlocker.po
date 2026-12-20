@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: kscreenlocker\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-19 10:34+0000\n"
-"PO-Revision-Date: 2024-05-24 16:33+0200\n"
+"PO-Revision-Date: 2026-12-20 06:34+0100\n"
 "Last-Translator: Temuri Doghonadze <temuri.doghonadze@gmail.com>\n"
 "Language-Team: Georgian <kde-i18n-doc@kde.org>\n"
 "Language: ka\n"
@@ -16,7 +16,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 3.3.2\n"
+"X-Generator: Poedit 3.10\n"
 
 #: ui/Appearance.qml:22
 #, kde-format
@@ -25,11 +25,10 @@ msgid "Appearance"
 msgstr "გარემოს იერსახე"
 
 #: ui/Appearance.qml:33
-#, fuzzy, kde-format
-#| msgid "Wallpaper type:"
+#, kde-format
 msgctxt "@label:listbox Wallpaper plugin type, keep short"
 msgid "Wallpaper type:"
-msgstr "ფონური სურათის ტიპი:"
+msgstr "ფონის სურათის ტიპი:"
 
 #: ui/DurationPromptDialog.qml:131
 #, kde-format
