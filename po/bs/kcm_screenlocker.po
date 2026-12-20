@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: bosnianuniversetranslation\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-04 15:26+0000\n"
+"POT-Creation-Date: 2026-12-19 10:34+0000\n"
 "PO-Revision-Date: 2015-02-15 19:44+0000\n"
 "Last-Translator: Samir Ribić <Unknown>\n"
 "Language-Team: Bosnian <bs@li.org>\n"
@@ -26,8 +26,9 @@ msgctxt "@title"
 msgid "Appearance"
 msgstr ""
 
-#: ui/Appearance.qml:41
+#: ui/Appearance.qml:33
 #, kde-format
+msgctxt "@label:listbox Wallpaper plugin type, keep short"
 msgid "Wallpaper type:"
 msgstr ""
 

@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-04 15:26+0000\n"
+"POT-Creation-Date: 2026-12-19 10:34+0000\n"
 "PO-Revision-Date: 2024-05-23 16:07+0900\n"
 "Last-Translator: Kisaragi Hiu <mail@kisaragi-hiu.com>\n"
 "Language-Team: Traditional Chinese <zh-l10n@lists.slat.org>\n"
@@ -27,8 +27,10 @@ msgctxt "@title"
 msgid "Appearance"
 msgstr "外觀"
 
-#: ui/Appearance.qml:41
-#, kde-format
+#: ui/Appearance.qml:33
+#, fuzzy, kde-format
+#| msgid "Wallpaper type:"
+msgctxt "@label:listbox Wallpaper plugin type, keep short"
 msgid "Wallpaper type:"
 msgstr "桌布類型："
 

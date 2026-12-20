@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-04 15:26+0000\n"
+"POT-Creation-Date: 2026-12-19 10:34+0000\n"
 "PO-Revision-Date: 2021-07-03 09:06+0300\n"
 "Last-Translator: Stelios <sstavra@gmail.com>\n"
 "Language-Team: Greek <kde-i18n-el@kde.org>\n"
@@ -24,8 +24,10 @@ msgctxt "@title"
 msgid "Appearance"
 msgstr "Εμφάνιση"
 
-#: ui/Appearance.qml:41
-#, kde-format
+#: ui/Appearance.qml:33
+#, fuzzy, kde-format
+#| msgid "Wallpaper type:"
+msgctxt "@label:listbox Wallpaper plugin type, keep short"
 msgid "Wallpaper type:"
 msgstr "Τύπος ταπετσαρίας:"
 
