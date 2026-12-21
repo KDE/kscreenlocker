@@ -25,8 +25,7 @@ msgid "Appearance"
 msgstr "Taşqi köriniş"
 
 #: ui/Appearance.qml:33
-#, fuzzy, kde-format
-#| msgid "Wallpaper type:"
+#, kde-format
 msgctxt "@label:listbox Wallpaper plugin type, keep short"
 msgid "Wallpaper type:"
 msgstr "Fon rasmi turi:"
