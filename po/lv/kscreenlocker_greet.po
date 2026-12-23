@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: kscreenlocker\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-09-15 00:46+0000\n"
-"PO-Revision-Date: 2026-12-16 10:15+0200\n"
+"PO-Revision-Date: 2026-12-20 10:32+0200\n"
 "Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
@@ -26,11 +26,11 @@ msgstr "Brīdinājums: ir ieslēgts burtslēga taustiņš"
 
 #: fallbacktheme/Greeter.qml:75
 msgid "The session is locked"
-msgstr "Sesija ir bloķēta"
+msgstr "Sesija ir slēgta"
 
 #: fallbacktheme/Greeter.qml:76
 msgid "The session has been locked by %1"
-msgstr "Sesiju ir bloķējis %1"
+msgstr "Sesiju slēdza %1"
 
 #: fallbacktheme/Greeter.qml:83
 msgid "Password"
@@ -50,11 +50,11 @@ msgstr "&Pārslēgt lietotājus"
 
 #: fallbacktheme/Greeter.qml:123
 msgid "Un&lock"
-msgstr "At&bloķēt"
+msgstr "At&slēgt"
 
 #: fallbacktheme/Greeter.qml:135
 msgid "Unlocking failed"
-msgstr "Atbloķēšana neizdevās"
+msgstr "Atslēgšana neizdevās"
 
 #: main.cpp:102
 #, kde-format
@@ -75,17 +75,17 @@ msgstr ""
 #: main.cpp:113
 #, kde-format
 msgid "Lock immediately, ignoring any grace time etc."
-msgstr "Bloķēt nekavējoties, ignorējot jebkādu nogaidīšanas laiku u. tml."
+msgstr "Slēgt nekavējoties, ignorējot jebkādu nogaidīšanas laiku u. tml."
 
 #: main.cpp:115
 #, kde-format
 msgid "Delay till the lock user interface gets shown in milliseconds."
-msgstr "Aizture (milisekundēs) pirms bloķēšanas saskarnes parādīšanas."
+msgstr "Aizture (milisekundēs) pirms slēgšanas saskarnes parādīšanas."
 
 #: main.cpp:118
 #, kde-format
 msgid "Don't show any lock user interface."
-msgstr "Nerādīt bloķēšanas saskarni."
+msgstr "Nerādīt slēgšanas saskarni."
 
 #: pamauthenticatormodel.cpp:51
 #, kde-format
