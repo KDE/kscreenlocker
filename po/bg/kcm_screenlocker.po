@@ -1,13 +1,13 @@
 # Copyright (C) 2024 This file is copyright:
 # This file is distributed under the same license as the kscreenlocker package.
 #
-# SPDX-FileCopyrightText: 2022, 2024 Mincho Kondarev <mkondarev@yahoo.de>
+# SPDX-FileCopyrightText: 2022, 2024, 2026 Mincho Kondarev <mkondarev@yahoo.de>
 msgid ""
 msgstr ""
 "Project-Id-Version: kscreenlocker\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-19 10:34+0000\n"
-"PO-Revision-Date: 2024-05-27 14:33+0200\n"
+"PO-Revision-Date: 2026-12-24 14:06+0100\n"
 "Last-Translator: Mincho Kondarev <mkondarev@yahoo.de>\n"
 "Language-Team: Bulgarian <kde-i18n-doc@kde.org>\n"
 "Language: bg\n"
@@ -15,7 +15,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Lokalize 24.02.2\n"
+"X-Generator: Lokalize 26.12.0\n"
 
 #: ui/Appearance.qml:22
 #, kde-format
@@ -24,11 +24,10 @@ msgid "Appearance"
 msgstr "Външен вид"
 
 #: ui/Appearance.qml:33
-#, fuzzy, kde-format
-#| msgid "Wallpaper type:"
+#, kde-format
 msgctxt "@label:listbox Wallpaper plugin type, keep short"
 msgid "Wallpaper type:"
-msgstr "Тип тапет:"
+msgstr "Вид тапет:"
 
 #: ui/DurationPromptDialog.qml:131
 #, kde-format
