@@ -20,6 +20,4 @@ bool KScreenLockerData::isDefaults() const
     return KScreenSaverSettings::getInstance().isDefaults() && m_appearanceSettings->isDefaults();
 }
 
-#include "kscreenlockerdata.moc"
-
 #include "moc_kscreenlockerdata.cpp"
